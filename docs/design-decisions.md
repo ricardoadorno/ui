@@ -1,5 +1,31 @@
 # Decisões e validação
 
+## 4 de dezembro de 2026 · Laboratório visual
+
+O laboratório é uma rota do workspace carregada sob demanda. A prévia usa os mesmos tokens da galeria e calcula o contraste com Color.js. O tamanho e o peso da amostra determinam o limiar de contraste para texto. Entrelinha e margem interna podem ser comparadas diretamente na composição.
+
+Combinações com contraste aprovado no tema ativo podem ser salvas no armazenamento local. Elas guardam os nomes dos tokens e os ajustes tipográficos e de espaço. Ao trocar de tema ou reaplicar um preset, o resultado reflete as cores efetivas do tema.
+
+Passaram 59 stories por tema, 19 testes Playwright, lint, tipagem e os builds. O axe auditou a interface com combinações de contraste aprovado e insuficiente nos dois temas. A inspeção a 320 px cobriu o salto entre ajustes e prévia, texto longo e reaplicação após recarregar.
+
+## 4 de dezembro de 2026 · Escalas de cor e acessibilidade automatizada
+
+As cinco famílias de marca têm escalas de 50 a 950 em `theme.css`. As cores oficiais ocupam níveis explícitos e os aliases existentes resolvem para esses níveis. Papéis semânticos de exploração, descoberta, superfícies e gráficos reutilizam as escalas onde cabem. Fundamentos documenta as amostras e os pares de texto e superfície.
+
+Color.js mede contraste e ordenação por luminância com os tokens resolvidos pelo navegador. O axe via Playwright audita o workspace, o agrupamento por status, o formulário com erro e o catálogo. As duas bibliotecas são dependências de desenvolvimento. O comando `pnpm test:a11y` executa a suíte em claro e escuro, com relatórios anexados por teste.
+
+Passaram 40 pares de contraste por tema. Os menores valores medidos foram 4,78:1 para texto e 3,23:1 para elementos não textuais. A validação também aprovou as 55 stories em cada tema, os 16 testes Playwright, lint, tipagem e os dois builds. A galeria foi conferida em 320 e 1440 px nos dois temas.
+
+## 4 de dezembro de 2026 · Workspace e Atlas of Choices
+
+A interface do design system se apresenta como Deck UI e adota [Atlas of Choices](guides/atlas-of-choices.md) como referência visual. A abertura prioriza Projetos. Fundamentos e Catálogo ficam disponíveis no menu e no painel de referências, com os endereços existentes preservados. O [DESIGN.md](../DESIGN.md#topologias-do-workspace) registra a topologia de cada superfície e as hipóteses para os quatro produtos.
+
+Projetos usa uma lista linear como vista inicial e oferece agrupamento por status como segunda leitura. As duas vistas compartilham os resultados da busca e do filtro. A criação adiciona a mesma entrada aos dois modos e o quadro empilha os campos quando falta largura. A demonstração opera em memória.
+
+O painel do Atlas adapta o corpo-caminho das pranchas curvas, os nós da prancha ortogonal e a junção das molduras de carta para uma composição plana. Ela usa as cores consolidadas e é decorativa. Os links e os estados operacionais usam os tokens semânticos. O nome do pacote e a chave local do tema preservam os contratos existentes.
+
+Passaram 54 stories em cada tema, 10 testes Playwright em Chromium, lint, tipagem e os dois builds. A inspeção visual em 1440, 390 e 320 px cobriu lista e agrupamento, com navegação por teclado e retorno de foco exercitados nas suítes.
+
 ## 2 de dezembro de 2026 · Fundação inicial
 
 ### Stack

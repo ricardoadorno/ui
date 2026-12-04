@@ -1,25 +1,28 @@
-# Human Infrastructure
+# Deck UI
 
 ## Identidade e intenção
 
-Human Infrastructure combina uma estrutura visual precisa com superfícies discretamente quentes e cor concentrada em poucos pontos. Em telas de trabalho, o canvas Warm Cloud e o texto Midnight Ink sustentam a leitura. Em aberturas e momentos de descoberta, a gramática dos estudos de marca ganha escala.
+Atlas of Choices é a linguagem visual do DeckJam. Deck UI traduz essa direção em tokens, componentes e padrões compartilhados. Em telas de trabalho, o canvas Warm Cloud e o texto Midnight Ink sustentam a leitura. Em aberturas e momentos de descoberta, a geometria dos estudos de marca ganha escala.
 
 - **Quiet** para listas, formulários e sessões longas. Hierarquia por tipo, espaço e ação primária em índigo.
-- **Active** para exploração e onboarding. Jade sinaliza exploração e laranja marca momentos de descoberta.
-- **Expressive** para a abertura do catálogo e comunicação de marca. Uma superfície Midnight Ink enquadra os módulos gráficos, com um losango laranja como ponto focal.
+- **Active** para exploração e onboarding. Percursos, campos e cartas ajudam a distinguir opções reais. Jade pode sinalizar exploração e laranja pode marcar descoberta.
+- **Expressive** para comunicação de marca. O painel do Atlas no workspace usa uma moldura Midnight Ink com trilhas abertas e um encontro em laranja.
 
 ## Fontes de verdade
 
-- [Guia de identidade](../../ref/human-infrastructure-identidade-visual.md) e [estudos gráficos](../../ref/) definem paleta, temperatura e intenção.
+- [Atlas of Choices](docs/guides/atlas-of-choices.md) define a direção visual e a paleta de marca. As [quatro pranchas](docs/ref/) são estudos de molduras abertas, curvas contínuas, junções ortogonais e redução a emblemas.
 - [Tokens executáveis](src/styles/theme.css) e [CSS global](src/index.css) dão os valores semânticos e sua integração com Tailwind.
 - [Catálogo](src/components/catalog/) e Storybook mostram combinações, estados e exemplos implementados.
 
 ## Cores e superfícies
 
+- As famílias `indigo`, `jade`, `orange`, `ink` e `warm` têm 11 níveis de 50 a 950, do mais claro ao mais escuro. Use os níveis em estudos de composição, gráficos e derivações de tema com variáveis CSS como `var(--jade-300)`. A galeria de Fundamentos apresenta todos os níveis.
+- Electric Indigo, Digital Jade e Electric Orange ocupam o nível 500 de suas escalas. Midnight Ink corresponde a `ink-900` e Warm Cloud a `warm-100`. Os aliases `brand-*` dão acesso às cores oficiais do Atlas.
 - Electric Indigo sustenta ações primárias, links e foco no tema claro. No escuro, o índigo ganha luminosidade para manter a presença sobre superfícies Midnight Ink e Deep.
 - Digital Jade e Electric Orange são cores de marca. Para texto pequeno sobre o jade e o laranja originais, use Midnight Ink. Para acentos discretos, use os pares `explore` e `discover`.
 - Warm Cloud é o canvas claro. Pure indica superfícies agrupadas e flutuantes. Use `border` para separação decorativa e `input` para o limite de controles.
-- Feedback tem pares semânticos próprios. Use nome ou ícone identificável junto ao estado. O catálogo verifica contraste dos pares exibidos em ambos os temas. Ao adicionar um par, mire 4,5:1 para texto normal e 3:1 para limites interativos e indicadores de foco aplicáveis.
+- Componentes usam pares semânticos como `primary` e `primary-foreground` para acompanhar a mudança de tema. Feedback tem pares próprios. Use nome ou ícone identificável junto ao estado.
+- A suíte de acessibilidade verifica os pares funcionais em claro e escuro, com 4,5:1 para texto normal e 3:1 para foco, limites de controles e marcas gráficas quando aplicável. Valide a composição renderizada quando houver transparência ou sobreposição. [Contraste de texto](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [Contraste não textual](https://www.w3.org/TR/WCAG22/#non-text-contrast)
 
 ## Tipografia
 
@@ -34,6 +37,12 @@ A unidade de espaço é 4 px. Comece com 8–12 px entre elementos relacionados,
 
 A grafia de marca combina arcos, módulos ortogonais, círculos e losangos na mesma malha. Use a ornamentação em áreas com espaço para leitura e mantenha informação essencial em texto. Em telas estreitas, reorganize grupos e quebre nomes longos antes de reduzir a escala dos alvos.
 
+### Laboratório visual
+
+A rota `/laboratorio` usa a paleta tonal e os papéis semânticos resolvidos no tema ativo. A amostra permite variar família, peso, tamanho, entrelinha e margem interna em módulos de 4 px. O contraste AA é calculado com o limiar de 4,5:1 para texto normal e 3:1 para texto grande. As sugestões apresentam um tom por família, em ordem de contraste sobre o fundo escolhido. [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+
+Leitura, Ação primária e Título editorial servem de ponto de partida. Combinações aprovadas podem ser salvas com nome no navegador. Presets guardam referências de tokens e opções tipográficas. Ao reaplicar uma combinação, considere o resultado recalculado para o tema ativo e valide o componente no contexto de uso.
+
 ## Iconografia e movimento
 
 Use Lucide com traço uniforme e escala proporcionada ao componente. Em botões só com ícone, forneça nome acessível. Em controles com texto, marque o ícone complementar como decorativo. Transições curtas marcam alteração de estado e abertura de camadas. A preferência por movimento reduzido elimina a duração perceptível dessas transições.
@@ -44,10 +53,30 @@ Use Lucide com traço uniforme e escala proporcionada ao componente. Em botões 
 - Em listas, apresente busca e filtros juntos. Identifique a diferença entre primeiro acesso, filtros sem resultado, erro recuperável e carregamento.
 - Use texto e forma para distinguir estados. Conserve retorno de foco ao fechar um overlay e verifique a operação pelo teclado.
 
+## Topologias do workspace
+
+| Organização | Aplicação no Deck UI | Critério de uso |
+| --- | --- | --- |
+| Ramos de navegação | Projetos, Fundamentos, Catálogo e Laboratório são destinos diretos. Fundamentos apresenta os tokens, Catálogo abre o repertório pesquisável e Laboratório permite testar combinações. | Nomeie cada destino e destaque a localização atual. Use links nativos para navegação direta e retorno. |
+| Lista linear · Quiet | A vista inicial de Projetos organiza cada item em uma linha com nome, descrição e status. Busca, filtro e ação de criação ficam juntos. | Priorize leitura e comparação quando os itens têm a mesma estrutura. |
+| Campos por estado · Active | A vista Por status agrupa o mesmo conjunto de resultados em Planejado, Em andamento e Concluído. Campos empilham em espaços estreitos. | Use rótulos e ícones para identificar cada campo. A posição comunica o estado atual. |
+| Convergência · Expressive | No painel do Atlas, duas trilhas se encontram em uma junção. Os links para Fundamentos e Catálogo ficam agrupados abaixo da composição. | Reserve os traços expressivos para a moldura. Rótulos e links dão acesso aos destinos. |
+
+### Hipóteses para os produtos
+
+| Produto | Topologia a validar | O que deve ficar legível |
+| --- | --- | --- |
+| Learning Deck | Trilha com retorno para prática e revisão | Etapa atual, progresso registrado e retomada da aprendizagem |
+| Content Deck | Biblioteca pesquisável por coleções, com relações abertas sob demanda | Origem, versão, filtros e contexto do item |
+| Roguelike Deck | Tabuleiro de posições para a partida e cartas para a escolha de repertório | Posição, movimentos válidos e consequências das regras |
+| Agent Deck | Fluxo de ações com pontos de revisão e autorização | Operação proposta, permissão, efeito e resultado registrados |
+
+Valide essas hipóteses nos fluxos de cada produto. Extraia para Deck UI as composições que demonstrem reuso transversal, incluindo o comportamento por teclado e em telas estreitas.
+
 ## Antipadrões
 
 Botões laranja em toda a tela, texto branco pequeno sobre jade ou laranja, bordas decorativas como único limite de campo, placeholders no lugar de rótulos e sombras fortes em todos os cartões enfraquecem a hierarquia. Evite copiar o esquema de cor de uma campanha inteira para uma tela de trabalho.
 
 ## Decisões provisórias
 
-O guia consolida paleta, papéis de marca e direção gráfica. A dupla tipográfica, o raio de 10 px, os valores funcionais de feedback e o símbolo modular do catálogo são propostas de aplicação. O símbolo é uma assinatura experimental do catálogo. Em um produto real, revise a densidade, a tipografia e a escala dos alvos com conteúdo representativo.
+O Atlas consolida paleta, papéis de marca e direção gráfica. A dupla tipográfica, o raio de 10 px e os valores funcionais de feedback são aplicações em validação. O símbolo modular é uma assinatura experimental do catálogo. Revise densidade, tipografia e escala dos alvos com conteúdo representativo em cada produto.

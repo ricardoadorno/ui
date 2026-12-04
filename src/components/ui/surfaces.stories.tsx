@@ -14,6 +14,6 @@ export const AbasEPreferencias = meta.story({
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute('aria-checked', 'false')
     await userEvent.click(canvas.getByRole('tab', { name: 'Atividade' }))
-    await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Nenhuma alteração recente.')
+    await expect(canvas.getByRole('tabpanel', { name: 'Atividade' })).toHaveTextContent('Nenhuma alteração recente.')
   },
 })

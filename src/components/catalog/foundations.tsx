@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#comp
 import { Input } from '#components/ui/input'
 import { Label } from '#components/ui/label'
 import { Separator } from '#components/ui/separator'
+import { colorFamilies, colorSteps } from '#lib/color-scales'
 import { useId } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
@@ -19,12 +20,17 @@ const brandColors = [
 const semanticPairs = [
   { name: 'Canvas', fill: 'background', ink: 'foreground' },
   { name: 'Superfície', fill: 'card', ink: 'card-foreground' },
+  { name: 'Camada flutuante', fill: 'popover', ink: 'popover-foreground' },
   { name: 'Ação primária', fill: 'primary', ink: 'primary-foreground' },
+  { name: 'Ação secundária', fill: 'secondary', ink: 'secondary-foreground' },
+  { name: 'Destaque', fill: 'accent', ink: 'accent-foreground' },
   { name: 'Ênfase baixa', fill: 'muted', ink: 'muted-foreground' },
   { name: 'Sucesso', fill: 'success', ink: 'success-foreground' },
   { name: 'Aviso', fill: 'warning', ink: 'warning-foreground' },
   { name: 'Informação', fill: 'info', ink: 'info-foreground' },
   { name: 'Erro', fill: 'error-surface', ink: 'error-text' },
+  { name: 'Exploração', fill: 'explore', ink: 'explore-foreground' },
+  { name: 'Descoberta', fill: 'discover', ink: 'discover-foreground' },
 ]
 
 function colorPair(fill: string, ink: string): CSSProperties {
@@ -44,9 +50,11 @@ export function Specimen({ title, description, children }: { title: string; desc
 }
 
 export function Colors() {
+  const id = useId()
+
   return (
-    <div className="flex flex-col gap-6">
-      <ul aria-label="Paleta da marca" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="@container flex flex-col gap-6">
+      <ul aria-label="Paleta da marca" className="grid gap-2 @md:grid-cols-3 @4xl:grid-cols-5">
         {brandColors.map(({ name, role, token, ink }) => (
           <li key={token} data-color-pair={token} className="flex min-h-27 flex-col justify-end rounded-lg border border-border p-3" style={colorPair(token, ink)}>
             <span className="text-sm font-semibold">{name}</span>
@@ -56,14 +64,42 @@ export function Colors() {
         ))}
       </ul>
       <Separator />
-      <ul aria-label="Pares semânticos" className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        {semanticPairs.map(({ name, fill, ink }) => (
-          <li key={fill} data-color-pair={fill} className="min-w-0 rounded-lg border border-border p-3" style={colorPair(fill, ink)}>
-            <p className="text-sm font-semibold">{name}</p>
-            <code className="block text-xs [overflow-wrap:anywhere]">--{fill}</code>
-          </li>
-        ))}
-      </ul>
+      <div className="grid gap-3">
+        <h4 className="type-title">Escalas tonais</h4>
+        <dl className="divide-y divide-border">
+          {colorFamilies.map(({ name, token }) => (
+            <div key={token} className="grid gap-2 py-3 first:pt-0 last:pb-0 @4xl:grid-cols-[10rem_minmax(0,1fr)] @4xl:items-center">
+              <dt id={`${id}-${token}`} className="text-sm font-semibold">
+                {name}
+                <code className="block text-xs font-normal text-muted-foreground">--{token}-*</code>
+              </dt>
+              <dd className="@container">
+                <ul aria-labelledby={`${id}-${token}`} className="grid grid-cols-6 gap-1.5 text-center @xl:grid-cols-11">
+                  {colorSteps.map((step) => (
+                    <li key={step}>
+                      <span className="block h-8 rounded-md border border-border @xl:h-10" aria-hidden="true"
+                        style={{ backgroundColor: `var(--${token}-${step})` }} />
+                      <code className="text-xs tabular-nums">{step}</code>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <Separator />
+      <div className="grid gap-3">
+        <h4 id={`${id}-semantic`} className="type-title">Pares semânticos</h4>
+        <ul aria-labelledby={`${id}-semantic`} className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
+          {semanticPairs.map(({ name, fill, ink }) => (
+            <li key={fill} data-color-pair={fill} className="min-w-0 rounded-lg border border-border p-3" style={colorPair(fill, ink)}>
+              <p className="text-sm font-semibold">{name}</p>
+              <code className="block text-xs [overflow-wrap:anywhere]">--{fill}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }
@@ -145,7 +181,7 @@ export function Interaction() {
 export function Foundations() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className="md:col-span-2"><Specimen title="Cor" description="Paleta expressiva e pares de superfície e texto que acompanham o tema."><Colors /></Specimen></div>
+      <div className="md:col-span-2"><Specimen title="Cor" description="Cores de marca, escalas tonais e pares semânticos para os dois temas."><Colors /></Specimen></div>
       <Specimen title="Tipografia"><Typography /></Specimen>
       <Specimen title="Espaçamento" description="Módulos de 4 px."><Spacing /></Specimen>
       <Specimen title="Geometria"><Geometry /></Specimen>

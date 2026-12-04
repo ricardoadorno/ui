@@ -15,7 +15,7 @@ test('o catálogo inclui o inventário completo e renderiza todas as categorias'
   expect(indexed).toEqual(moduleNames)
 
   await page.goto('/')
-  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Componentes' }).click()
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Catálogo' }).click()
   await expect(page).toHaveURL(/\/catalogo$/)
   await expect(page.locator('[data-catalog-entry]')).toHaveCount(catalogCategories.reduce((total, { entries }) => total + entries.length, 0))
 

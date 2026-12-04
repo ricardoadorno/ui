@@ -2,6 +2,7 @@ import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
   "stories": [
+    { directory: '../src', files: 'app.stories.tsx', titlePrefix: 'Workspace' },
     { directory: '../src/components/catalog', files: '*.stories.tsx', titlePrefix: 'Fundamentos' },
     { directory: '../src/components/catalog/pages', files: '*.stories.tsx', titlePrefix: 'Catálogo' },
     { directory: '../src/components/ui', files: '*.stories.tsx', titlePrefix: 'Componentes' },

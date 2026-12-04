@@ -29,7 +29,7 @@ export function SearchToolbar({ searchLabel, filterLabel, query, onQueryChange, 
       </div>
       <label id={filterLabelId} htmlFor={filterId} className="sr-only">{filterLabel}</label>
       <Select items={options} value={filter} onValueChange={(value) => { if (value !== null) onFilterChange(value) }}>
-        <SelectTrigger id={filterId} aria-labelledby={filterLabelId} className="min-w-42">
+        <SelectTrigger id={filterId} aria-labelledby={filterLabelId} className="min-w-36 sm:min-w-42">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
