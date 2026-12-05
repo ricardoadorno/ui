@@ -6,7 +6,18 @@ import { Skeleton } from '#components/ui/skeleton'
 
 type ListFeedbackProps =
   | { state: 'loading'; title: string }
-  | { state: 'error' | 'empty' | 'no-results'; title: string; description: string; actionLabel: string; onAction: () => void }
+  | { state: 'error' | 'no-results'; title: string; description: string; actionLabel: string; onAction: () => void }
+  | { state: 'empty'; title: string; description: string; actionLabel: string; onAction: () => void; illustration?: 'collection' | 'folder' }
+
+function CollectionIllustration() {
+  return (
+    <span aria-hidden="true" className="relative block h-16 w-20 text-primary">
+      <span className="absolute inset-x-1 bottom-1 h-9 rounded-b-card border-[3px] border-current border-t-0" />
+      <span className="absolute left-2 top-4 size-3 rounded-full bg-current" />
+      <span className="absolute left-8 top-1 h-10 w-7 rotate-12 rounded-md border-[3px] border-current bg-background" />
+    </span>
+  )
+}
 
 export function ListFeedback(props: ListFeedbackProps) {
   if (props.state === 'loading') {
@@ -29,12 +40,16 @@ export function ListFeedback(props: ListFeedbackProps) {
       </Alert>
     )
   }
-  const filtered = props.state === 'no-results'
-
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyMedia variant="icon">{filtered ? <SearchX aria-hidden="true" /> : <FolderOpen aria-hidden="true" />}</EmptyMedia>
+        {props.state === 'no-results' ? (
+          <EmptyMedia variant="icon"><SearchX aria-hidden="true" /></EmptyMedia>
+        ) : props.state === 'empty' && props.illustration === 'folder' ? (
+          <EmptyMedia variant="icon"><FolderOpen aria-hidden="true" /></EmptyMedia>
+        ) : (
+          <EmptyMedia><CollectionIllustration /></EmptyMedia>
+        )}
         <EmptyTitle>{props.title}</EmptyTitle>
         <EmptyDescription>{props.description}</EmptyDescription>
       </EmptyHeader>

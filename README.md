@@ -18,6 +18,9 @@ No [Storybook](http://localhost:6006), use **Tema** na barra do preview para com
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | Topologias do workspace, decisões e critérios de aplicação |
 | [Atlas of Choices](docs/guides/atlas-of-choices.md) | Direção de arte e linguagem visual do DeckJam |
+| [Dossiê Timeless Interfaces](docs/guides/deck-ui-dossie-timeless-ui.md) | Diretrizes e hipóteses para aplicar o Atlas em interfaces |
+| [Plano de evolução do Deck UI](docs/guides/plano-de-evolucao-deck-ui.md) | Prioridades, piloto em Projetos e critérios para adotar mudanças no sistema |
+| [Plano de evolução estética](docs/guides/plano-de-evolucao-estetica.md) | Estudos por elemento e por família de componentes, com pranchas de comparação e critérios de escolha |
 | [src/styles/theme.css](src/styles/theme.css) | Paleta, papéis semânticos, raio, ritmo e feedback |
 | [src/index.css](src/index.css) | Entrada de estilos e mapeamento Tailwind |
 | [components.json](components.json) | Configuração shadcn, aliases e base |

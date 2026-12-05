@@ -78,7 +78,7 @@
   --foreground: var(--brand-ink);
   --card: var(--neutral-pure);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: var(--neutral-mist);
   --popover-foreground: var(--foreground);
   --primary: var(--brand-indigo);
   --primary-foreground: var(--neutral-pure);
@@ -122,6 +122,9 @@
   --sidebar-ring: var(--ring);
 
   --radius: 0.625rem;
+  --control-radius: 0.5rem;
+  --card-radius: 0.75rem;
+  --dialog-radius: 1.125rem;
   --space-unit: 0.25rem;
   --font-interface: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -140,6 +143,7 @@
   --background: var(--neutral-deep);
   --foreground: var(--brand-cloud);
   --card: var(--brand-ink);
+  --popover: var(--ink-800);
   --primary: var(--indigo-200);
   --primary-foreground: var(--indigo-900);
   --primary-hover: var(--indigo-100);

@@ -20,7 +20,7 @@ Atlas of Choices é a linguagem visual do DeckJam. Deck UI traduz essa direção
 - Electric Indigo, Digital Jade e Electric Orange ocupam o nível 500 de suas escalas. Midnight Ink corresponde a `ink-900` e Warm Cloud a `warm-100`. Os aliases `brand-*` dão acesso às cores oficiais do Atlas.
 - Electric Indigo sustenta ações primárias, links e foco no tema claro. No escuro, o índigo ganha luminosidade para manter a presença sobre superfícies Midnight Ink e Deep.
 - Digital Jade e Electric Orange são cores de marca. Para texto pequeno sobre o jade e o laranja originais, use Midnight Ink. Para acentos discretos, use os pares `explore` e `discover`.
-- Warm Cloud é o canvas claro. Pure indica superfícies agrupadas e flutuantes. Use `border` para separação decorativa e `input` para o limite de controles.
+- Warm Cloud é o canvas claro e Pure identifica cartões. Popovers, diálogos e painéis usam Mist no tema claro e o tom 800 de Ink no escuro. Use `border` para separação decorativa e `input` para o limite de controles.
 - Componentes usam pares semânticos como `primary` e `primary-foreground` para acompanhar a mudança de tema. Feedback tem pares próprios. Use nome ou ícone identificável junto ao estado.
 - A suíte de acessibilidade verifica os pares funcionais em claro e escuro, com 4,5:1 para texto normal e 3:1 para foco, limites de controles e marcas gráficas quando aplicável. Valide a composição renderizada quando houver transparência ou sobreposição. [Contraste de texto](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [Contraste não textual](https://www.w3.org/TR/WCAG22/#non-text-contrast)
 
@@ -33,7 +33,7 @@ Bricolage Grotesque dá presença e variação de forma a títulos. Inter susten
 
 ## Geometria, ritmo e densidade
 
-A unidade de espaço é 4 px. Comece com 8–12 px entre elementos relacionados, 16–24 px entre agrupamentos e respiros maiores entre seções. O raio base de 10 px é escalado pelo tema. Controles comuns têm 40 px de altura e os de maior presença, 44 px. Agrupamentos usam borda ou contraste de superfície. Overlays recebem sombra para separar planos.
+A unidade de espaço é 4 px. Formulários usam 8 px dentro de cada campo e 16 px entre campos. As descrições da lista de Projetos usam entrelinha de 24 px. A tabela de Entregas usa 4 px de margem interna vertical por célula e mantém a área do botão de detalhe. Os raios por papel são 8 px para controles, 12 px para cartões e 18 px para diálogos. Controles comuns têm 40 px de altura e os de maior presença, 44 px. Agrupamentos usam borda ou contraste de superfície. Sobreposições recebem sombra para separar planos.
 
 A grafia de marca combina arcos, módulos ortogonais, círculos e losangos na mesma malha. Use a ornamentação em áreas com espaço para leitura e mantenha informação essencial em texto. Em telas estreitas, reorganize grupos e quebre nomes longos antes de reduzir a escala dos alvos.
 
@@ -51,6 +51,7 @@ Use Lucide com traço uniforme e escala proporcionada ao componente. Em botões 
 
 - Dê prioridade à ação que conclui a tarefa. Em formulários, mantenha rótulo persistente, erro ao lado do campo e foco visível.
 - Em listas, apresente busca e filtros juntos. Identifique a diferença entre primeiro acesso, filtros sem resultado, erro recuperável e carregamento.
+- No primeiro acesso à lista, a carta na moldura acompanha o título e a ação de criação. A busca sem resultado tem ícone próprio para indicar que a coleção pode conter itens fora do filtro.
 - Use texto e forma para distinguir estados. Conserve retorno de foco ao fechar um overlay e verifique a operação pelo teclado.
 
 ## Topologias do workspace
@@ -79,4 +80,4 @@ Botões laranja em toda a tela, texto branco pequeno sobre jade ou laranja, bord
 
 ## Decisões provisórias
 
-O Atlas consolida paleta, papéis de marca e direção gráfica. A dupla tipográfica, o raio de 10 px e os valores funcionais de feedback são aplicações em validação. O símbolo modular é uma assinatura experimental do catálogo. Revise densidade, tipografia e escala dos alvos com conteúdo representativo em cada produto.
+O Atlas consolida paleta, papéis de marca e direção gráfica. A dupla tipográfica e os valores funcionais de feedback continuam em avaliação. O símbolo modular é uma assinatura experimental do catálogo. Revise densidade, tipografia e escala dos alvos com conteúdo representativo em cada produto.

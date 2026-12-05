@@ -119,7 +119,7 @@ export function DeliveryTable({ deliveries }: { deliveries: readonly Delivery[] 
                 <TableHead scope="col" className="text-end"><span className="sr-only">Detalhes</span></TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody className="[&_td]:py-1">
               {matching.map((delivery) => (
                 <TableRow key={delivery.id}>
                   <TableCell className="min-w-36 max-w-60 whitespace-normal">

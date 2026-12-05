@@ -51,6 +51,9 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-control: var(--control-radius);
+    --radius-card: var(--card-radius);
+    --radius-dialog: var(--dialog-radius);
     --color-primary-hover: var(--primary-hover);
     --color-primary-pressed: var(--primary-pressed);
     --color-destructive-foreground: var(--destructive-foreground);

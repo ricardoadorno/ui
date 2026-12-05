@@ -1,5 +1,14 @@
 # Decisões e validação
 
+## 5 de dezembro de 2026 · Componentes e composições
+
+- A família B dá 8 px aos controles, 12 px aos cartões e 18 px aos diálogos. Os tokens por papel se aplicam também aos cantos internos que acompanham o cartão ou o diálogo. A escala genérica segue disponível para usos que não adotam esses papéis.
+- FieldGroup usa intervalos de 16 px. As descrições em Projetos ganham entrelinha de 24 px e as células de Entregas usam 4 px de margem interna vertical. A densidade de Entregas fica na composição, onde a rolagem e o alvo de detalhe podem ser verificados juntos.
+- O tema usa Mist para superfícies elevadas em claro e Ink 800 em escuro. Mist mantém margem acima de 3:1 para a borda funcional de um campo sobre o popover. Com o tom secundário claro testado, essa combinação ficava abaixo de 3:1.
+- O primeiro acesso de ListFeedback usa o pictograma de carta na moldura. O texto e a ação sustentam a tarefa. A pasta continua disponível para a comparação em Storybook e a compreensão do pictograma exige revisão humana.
+
+O Combobox preserva seus botões de abrir e limpar como ações de ponteiro, com o campo como ponto de entrada pelo teclado. As stories exercitam foco, seleção, limpeza e auditoria axe com a lista aberta. Passaram 78 stories por tema, 19 testes Playwright, lint, tipagem e os dois builds. [Plano de evolução estética](guides/plano-de-evolucao-estetica.md)
+
 ## 4 de dezembro de 2026 · Laboratório visual
 
 O laboratório é uma rota do workspace carregada sob demanda. A prévia usa os mesmos tokens da galeria e calcula o contraste com Color.js. O tamanho e o peso da amostra determinam o limiar de contraste para texto. Entrelinha e margem interna podem ser comparadas diretamente na composição.

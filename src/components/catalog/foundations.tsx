@@ -137,10 +137,10 @@ export function Geometry() {
     <div className="flex flex-wrap items-end gap-4">
       <div className="flex min-w-0 flex-1 basis-40 flex-col gap-2">
         <Label htmlFor={id}>Campo com limite interativo</Label>
-        <Input id={id} readOnly value="Raio base · 10 px" />
+        <Input id={id} readOnly value="Raio de controle · 8 px" />
       </div>
-      <div className="rounded-xl border bg-card px-4 py-3 text-sm shadow-surface">Superfície</div>
-      <div className="rounded-lg bg-popover px-4 py-3 text-sm shadow-overlay ring-1 ring-border">Camada flutuante</div>
+      <div className="rounded-card border bg-card px-4 py-3 text-sm shadow-surface">Cartão · 12 px</div>
+      <div className="rounded-dialog bg-popover px-4 py-3 text-sm shadow-overlay ring-1 ring-border">Diálogo · 18 px</div>
     </div>
   )
 }

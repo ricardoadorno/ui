@@ -46,7 +46,7 @@ function ProjectList({ projects, showStatus = false }: { projects: Project[]; sh
             {showStatus && <span className="project-row-icon" aria-hidden="true"><FolderOpen /></span>}
             <div className="project-row-text">
               <p className="font-semibold">{project.name}</p>
-              {project.description && <p className="text-sm text-muted-foreground">{project.description}</p>}
+              {project.description && <p className="text-sm/6 text-muted-foreground">{project.description}</p>}
             </div>
             {showStatus && <Badge variant={variant}><StatusIcon aria-hidden="true" data-icon="inline-start" />{label}</Badge>}
           </li>
