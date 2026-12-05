@@ -42,6 +42,6 @@ Instale o navegador de teste com `pnpm exec playwright install chromium`. Em Lin
 
 ## Reuso
 
-A API pública inclui `@human-infrastructure/ui` (Button, Card e Dialog e suas partes), subcaminhos `components/*`, `patterns/*`, `styles.css` e `theme.css`. As exportações apontam para TSX e CSS fonte. Use React 19 como peer e compile `styles.css` com Tailwind 4. O pacote ainda é privado. `pnpm pack` produz um pacote de origem para consumidores que precisem fixar a versão sem registry. Veja o [diagnóstico de integração](docs/ecosystem-local.md).
+A API pública inclui `@deckjam/ui` (Button, Card e Dialog e suas partes), subcaminhos `components/*`, `patterns/*`, `styles.css` e `theme.css`. As exportações apontam para TSX e CSS fonte. Use React 19 como peer e compile `styles.css` com Tailwind 4. O pacote ainda é privado. `pnpm pack` produz um pacote de origem para consumidores que precisem fixar a versão sem registry. Veja o [diagnóstico de integração](docs/ecosystem-local.md).
 
 Para uma nova marca, atualize os tokens semânticos dos dois temas, a documentação de intenção, as stories e as jornadas que cobrem os fluxos do produto.

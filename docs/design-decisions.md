@@ -88,6 +88,8 @@ A revisão visual em Chromium cobriu a abertura em 1440 × 900 e 390 × 844, a g
 
 ## Monorepo pnpm
 
-- O catálogo Vite, o Storybook e as respectivas suítes vivem em `packages/ui`. O pacote privado `@human-infrastructure/ui` exporta fontes, estilos e tokens para futuros aplicativos vinculados por `workspace:*`. React e React DOM são dependências peer, com a versão de desenvolvimento fixada no catálogo do workspace.
+- O catálogo Vite, o Storybook e as respectivas suítes vivem neste repositório. O pacote privado `@deckjam/ui` exporta fontes, estilos e tokens para aplicativos consumidores. React e React DOM são dependências peer, com a versão de desenvolvimento fixada no catálogo do workspace.
+
+- O nome canônico do pacote é `@deckjam/ui`. Consumidores do antigo `@human-infrastructure/ui` precisam atualizar a dependência e os imports ao migrar para esta biblioteca; pacotes distintos com o nome antigo devem ser avaliados separadamente.
 - Um lockfile e um catálogo pnpm centralizam a instalação. Turborepo organiza os builds e seu cache local. As suítes de navegador executam a cada chamada.
 - Os aliases internos são definidos em `imports` no manifesto do pacote. TypeScript, Vite e shadcn resolvem o mesmo mapeamento.

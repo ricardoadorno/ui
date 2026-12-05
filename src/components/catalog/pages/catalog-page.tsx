@@ -199,7 +199,7 @@ export default function CatalogPage({ path }: { path: string }) {
 
   useEffect(() => {
     const previousTitle = document.title
-    document.title = `${title} — Human Infrastructure`
+    document.title = `${title} — Deck UI`
     return () => { document.title = previousTitle }
   }, [title])
 

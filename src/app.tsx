@@ -22,10 +22,11 @@ const sections = [
   { id: 'laboratorio', name: 'Laboratório', path: labPath },
 ] as const
 
-const themeStorageKey = 'human-infrastructure-theme'
+const themeStorageKey = 'deckjam-ui-theme'
+const previousThemeStorageKey = 'human-infrastructure-theme'
 
 export function App() {
-  const [theme, setTheme] = useState<Theme>(() => localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light')
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(themeStorageKey) ?? localStorage.getItem(previousThemeStorageKey)) === 'dark' ? 'dark' : 'light')
 
   useEffect(() => {
     applyTheme(theme)

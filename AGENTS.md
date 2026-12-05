@@ -1,4 +1,4 @@
-# Human Infrastructure
+# Deck UI
 
 - Consulte `DESIGN.md` para intenção visual, `src/styles/theme.css` para valores e `components.json` para a base shadcn.
 - Leia `../../.agents/skills/shadcn/SKILL.md` e as habilidades oficiais do Storybook antes de criar ou alterar UI. Confirme as APIs no código instalado e use as primitivas Base UI por composição.
